@@ -23,8 +23,14 @@ app.set('trust proxy', 1);
 
 // Security & Middleware
 app.use(helmet());
+
 app.use(
-  cors()
+  cors({
+    origin: (origin, callback) => {
+        callback(null, true);
+    },
+    credentials: true,
+  })
 );
 
 app.use(morgan('dev'));
